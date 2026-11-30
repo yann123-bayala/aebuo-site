@@ -1,0 +1,45 @@
+// Prépare la base au démarrage du serveur :
+// 1. si les tables n'existent pas encore, exécute schema.sql puis seed.sql ;
+// 2. si aucun compte admin n'existe et que ADMIN_EMAIL / ADMIN_PASSWORD
+//    sont définis, crée ce premier compte.
+// Les données existantes ne sont JAMAIS effacées.
+const fs = require('fs');
+const path = require('path');
+const mysql = require('mysql2/promise');
+const bcrypt = require('bcryptjs');
+const db = require('./db');
+
+// Retire CREATE DATABASE / USE pour travailler dans la base configurée
+function loadSql(file) {
+  return fs.readFileSync(path.join(__dirname, '..', 'database', file), 'utf8')
+    .replace(/CREATE DATABASE[\s\S]*?;/i, '')
+    .replace(/^\s*USE\s+\w+\s*;\s*$/gim, '');
+}
+
+async function initDb() {
+  const [tables] = await db.query("SHOW TABLES LIKE 'users'");
+  if (!tables.length) {
+    console.log('🗄️  Base vide : création des tables et des données d\'exemple…');
+    const conn = await mysql.createConnection({ ...db.config(), multipleStatements: true, charset: 'utf8mb4' });
+    try {
+      await conn.query(loadSql('schema.sql'));
+      await conn.query(loadSql('seed.sql'));
+    } finally {
+      await conn.end();
+    }
+    console.log('🗄️  Base prête.');
+  }
+
+  const email = (process.env.ADMIN_EMAIL || '').trim().toLowerCase();
+  const password = process.env.ADMIN_PASSWORD || '';
+  if (email && password) {
+    const [[{ n }]] = await db.query('SELECT COUNT(*) AS n FROM users');
+    if (n === 0) {
+      const hash = await bcrypt.hash(password, 12);
+      await db.query('INSERT INTO users (email, password_hash) VALUES (?, ?)', [email, hash]);
+      console.log(`👤 Premier compte admin créé : ${email}`);
+    }
+  }
+}
+
+module.exports = initDb;

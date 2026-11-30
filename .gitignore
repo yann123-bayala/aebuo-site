@@ -1,0 +1,11 @@
+node_modules/
+.env
+npm-debug.log*
+.DS_Store
+
+# Photos téléversées depuis l'admin (on garde seulement le dossier)
+public/uploads/*
+!public/uploads/.gitkeep
+
+# Données privées (numéros étudiants, etc.)
+database/private/

@@ -1,0 +1,32 @@
+{
+  "name": "aebuo-site",
+  "version": "1.0.0",
+  "description": "Site web de l'Association des étudiants burkinabè de l'Université d'Ottawa (AEB uOttawa) — SED2515",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node --watch server/server.js",
+    "create-admin": "node scripts/create-admin.js"
+  },
+  "keywords": [
+    "aebuo",
+    "uottawa",
+    "burkina-faso",
+    "express",
+    "mysql"
+  ],
+  "author": "Yann Bayala",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.5.0",
+    "mysql2": "^3.11.5"
+  }
+}

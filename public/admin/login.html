@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Connexion · Espace bureau AEB</title>
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-login">
+  <main class="login-wrap">
+    <div class="form-card login-card">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true"><span class="star">★</span></span>
+        <span class="brand-text">AEB <strong>uOttawa</strong></span>
+      </a>
+      <h1>Espace bureau</h1>
+      <p class="muted">Connectez-vous pour gérer le contenu du site.</p>
+
+      <div id="login-error" class="alert alert-error" role="alert" hidden></div>
+
+      <form id="login-form">
+        <div class="field">
+          <label for="email">Courriel</label>
+          <input id="email" name="email" type="email" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="password">Mot de passe</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="btn btn-green" type="submit">Se connecter</button>
+      </form>
+      <p><a href="/" class="muted">← Retour au site</a></p>
+    </div>
+  </main>
+
+  <script>
+    // Si déjà connecté, on va directement au tableau de bord
+    fetch('/api/auth/me', { credentials: 'same-origin' }).then((r) => {
+      if (r.ok) location.replace('/admin/');
+    });
+
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const err = document.getElementById('login-error');
+      const btn = form.querySelector('button');
+      err.hidden = true;
+      btn.disabled = true;
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: form.email.value, password: form.password.value })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || 'Connexion impossible');
+        location.replace('/admin/');
+      } catch (ex) {
+        err.textContent = ex.message;
+        err.hidden = false;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Espace bureau · AEB uOttawa</title>
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-body">
+  <div class="admin-shell">
+    <aside class="admin-side">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true"><span class="star">★</span></span>
+        <span class="brand-text">AEB <strong>admin</strong></span>
+      </a>
+      <nav role="tablist" aria-label="Sections">
+        <button role="tab" data-tab="dashboard" aria-selected="true">Tableau de bord</button>
+        <button role="tab" data-tab="applications" aria-selected="false">Demandes <span class="badge" id="badge-pending" hidden></span></button>
+        <button role="tab" data-tab="adherents" aria-selected="false">Adhérents</button>
+        <button role="tab" data-tab="events" aria-selected="false">Événements</button>
+        <button role="tab" data-tab="members" aria-selected="false">Bureau</button>
+        <button role="tab" data-tab="photos" aria-selected="false">Galerie</button>
+        <button role="tab" data-tab="settings" aria-selected="false">Réglages</button>
+      </nav>
+      <div class="side-foot">
+        <span id="who" class="muted"></span>
+        <a href="/" target="_blank" rel="noopener">Voir le site ↗</a>
+        <button id="logout" type="button">Se déconnecter</button>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+
+      <!-- ============ Tableau de bord ============ -->
+      <section data-panel="dashboard">
+        <h1>Tableau de bord</h1>
+        <div class="stats stats-5">
+          <div class="stat"><strong id="stat-adherents">–</strong><span>Adhérents</span></div>
+          <div class="stat"><strong id="stat-pending">–</strong><span>Demandes en attente</span></div>
+          <div class="stat"><strong id="stat-upcoming">–</strong><span>Événements à venir</span></div>
+          <div class="stat"><strong id="stat-members">–</strong><span>Membres du bureau</span></div>
+          <div class="stat"><strong id="stat-photos">–</strong><span>Photos</span></div>
+        </div>
+        <div class="panel">
+          <h2>Dernières demandes</h2>
+          <div class="table-wrap"><table class="data" id="dash-apps"></table></div>
+        </div>
+      </section>
+
+      <!-- ============ Demandes d'adhésion ============ -->
+      <section data-panel="applications" hidden>
+        <h1>Demandes d'adhésion</h1>
+        <div class="panel">
+          <div class="panel-head">
+            <div class="tabs" role="group" aria-label="Filtrer par statut" id="app-filter">
+              <button class="tab" type="button" data-status="" aria-pressed="true">Toutes</button>
+              <button class="tab" type="button" data-status="en_attente" aria-pressed="false">En attente</button>
+              <button class="tab" type="button" data-status="acceptee" aria-pressed="false">Acceptées</button>
+              <button class="tab" type="button" data-status="refusee" aria-pressed="false">Refusées</button>
+            </div>
+            <button class="btn btn-small btn-outline" type="button" id="export-csv">Exporter en CSV</button>
+          </div>
+          <div class="table-wrap"><table class="data" id="apps-table"></table></div>
+        </div>
+      </section>
+
+      <!-- ============ Adhérents ============ -->
+      <section data-panel="adherents" hidden>
+        <h1>Adhérents</h1>
+        <p class="muted">Chaque inscription envoyée depuis la page « Adhérer » est enregistrée dans la table
+          <code>applications</code> de la base MySQL. Quand vous acceptez une demande, la personne apparaît ici.</p>
+        <div class="panel">
+          <div class="panel-head">
+            <div class="field" style="margin:0;flex:1;max-width:360px">
+              <label for="adh-search" class="sr-only">Rechercher</label>
+              <input id="adh-search" type="search" placeholder="Rechercher un nom, un courriel, un programme…">
+            </div>
+            <button class="btn btn-small btn-outline" type="button" id="export-adherents">Exporter la liste en CSV</button>
+          </div>
+          <p class="muted" id="adh-count"></p>
+          <div class="table-wrap"><table class="data" id="adherents-table"></table></div>
+        </div>
+      </section>
+
+      <!-- ============ Événements ============ -->
+      <section data-panel="events" hidden>
+        <h1>Événements</h1>
+        <div class="panel">
+          <h2 id="event-form-title">Nouvel événement</h2>
+          <form id="event-form" class="admin-form">
+            <input type="hidden" name="id">
+            <div class="form-row">
+              <div class="field"><label for="ev-title-fr">Titre (FR)</label><input id="ev-title-fr" name="title_fr" required maxlength="200"></div>
+              <div class="field"><label for="ev-title-en">Titre (EN)</label><input id="ev-title-en" name="title_en" required maxlength="200"></div>
+            </div>
+            <div class="form-row-3">
+              <div class="field"><label for="ev-date">Date</label><input id="ev-date" name="event_date" type="date" required></div>
+              <div class="field"><label for="ev-time">Heure</label><input id="ev-time" name="event_time" type="time"></div>
+              <div class="field">
+                <label for="ev-cat">Catégorie</label>
+                <select id="ev-cat" name="category">
+                  <option value="culturel">Culturel</option>
+                  <option value="academique">Académique</option>
+                  <option value="social" selected>Social</option>
+                  <option value="sportif">Sportif</option>
+                </select>
+              </div>
+            </div>
+            <div class="field"><label for="ev-loc">Lieu</label><input id="ev-loc" name="location" maxlength="200"></div>
+            <div class="form-row">
+              <div class="field"><label for="ev-desc-fr">Description (FR)</label><textarea id="ev-desc-fr" name="description_fr"></textarea></div>
+              <div class="field"><label for="ev-desc-en">Description (EN)</label><textarea id="ev-desc-en" name="description_en"></textarea></div>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-green" type="submit">Enregistrer</button>
+              <button class="btn btn-outline" type="reset" id="event-cancel" hidden>Annuler</button>
+            </div>
+          </form>
+        </div>
+        <div class="panel">
+          <h2>Tous les événements</h2>
+          <div class="table-wrap"><table class="data" id="events-table"></table></div>
+        </div>
+      </section>
+
+      <!-- ============ Membres du bureau ============ -->
+      <section data-panel="members" hidden>
+        <h1>Membres du bureau</h1>
+        <div class="panel">
+          <h2 id="member-form-title">Nouveau membre</h2>
+          <form id="member-form" class="admin-form">
+            <input type="hidden" name="id">
+            <div class="form-row">
+              <div class="field"><label for="m-name">Nom complet</label><input id="m-name" name="name" required maxlength="150"></div>
+              <div class="field"><label for="m-num">Numéro étudiant (privé)</label><input id="m-num" name="student_number" inputmode="numeric" maxlength="20"></div>
+            </div>
+            <div class="form-row-3">
+              <div class="field"><label for="m-role-fr">Rôle (FR)</label><input id="m-role-fr" name="role_fr" required maxlength="150"></div>
+              <div class="field"><label for="m-role-en">Rôle (EN)</label><input id="m-role-en" name="role_en" required maxlength="150"></div>
+              <div class="field"><label for="m-order">Ordre d'affichage</label><input id="m-order" name="display_order" type="number" value="0"></div>
+            </div>
+            <div class="field">
+              <label for="m-photo">Photo (JPG, PNG ou WEBP, 5 Mo max)</label>
+              <input id="m-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp">
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-green" type="submit">Enregistrer</button>
+              <button class="btn btn-outline" type="reset" id="member-cancel" hidden>Annuler</button>
+            </div>
+          </form>
+        </div>
+        <div class="panel">
+          <h2>Bureau actuel</h2>
+          <div class="table-wrap"><table class="data" id="members-table"></table></div>
+        </div>
+      </section>
+
+      <!-- ============ Galerie ============ -->
+      <section data-panel="photos" hidden>
+        <h1>Galerie</h1>
+        <div class="panel">
+          <h2>Ajouter une photo</h2>
+          <form id="photo-form" class="admin-form">
+            <div class="form-row-3">
+              <div class="field">
+                <label for="p-file">Image</label>
+                <input id="p-file" name="file" type="file" accept="image/jpeg,image/png,image/webp" required>
+              </div>
+              <div class="field">
+                <label for="p-album">Album</label>
+                <select id="p-album" name="album">
+                  <option value="evenements">Événements</option>
+                  <option value="culture">Culture</option>
+                  <option value="bureau">Bureau</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="p-event">Événement lié (facultatif)</label>
+                <select id="p-event" name="event_id"><option value="">—</option></select>
+              </div>
+            </div>
+            <div class="field"><label for="p-caption">Légende</label><input id="p-caption" name="caption" maxlength="255"></div>
+            <button class="btn btn-green" type="submit">Téléverser</button>
+          </form>
+        </div>
+        <div class="panel">
+          <h2>Photos publiées</h2>
+          <div id="photos-grid" class="photo-admin-grid"></div>
+        </div>
+      </section>
+
+      <!-- ============ Réglages ============ -->
+      <section data-panel="settings" hidden>
+        <h1>Réglages du site</h1>
+        <div class="panel">
+          <form id="settings-form" class="admin-form">
+            <div class="form-row">
+              <div class="field"><label for="s-about-fr">À propos (FR)</label><textarea id="s-about-fr" name="about_fr"></textarea></div>
+              <div class="field"><label for="s-about-en">À propos (EN)</label><textarea id="s-about-en" name="about_en"></textarea></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label for="s-mission-fr">Mission (FR)</label><input id="s-mission-fr" name="mission_fr"></div>
+              <div class="field"><label for="s-mission-en">Mission (EN)</label><input id="s-mission-en" name="mission_en"></div>
+            </div>
+            <div class="form-row-3">
+              <div class="field"><label for="s-email">Courriel de contact</label><input id="s-email" name="contact_email" type="email"></div>
+              <div class="field"><label for="s-ig">Lien Instagram</label><input id="s-ig" name="instagram_url" type="url"></div>
+              <div class="field"><label for="s-fb">Lien Facebook</label><input id="s-fb" name="facebook_url" type="url"></div>
+            </div>
+            <button class="btn btn-green" type="submit">Enregistrer les réglages</button>
+          </form>
+        </div>
+        <div class="panel">
+          <h2>Changer mon mot de passe</h2>
+          <form id="password-form" class="admin-form">
+            <div class="form-row">
+              <div class="field"><label for="pw-current">Mot de passe actuel</label><input id="pw-current" name="current" type="password" autocomplete="current-password" required></div>
+              <div class="field"><label for="pw-next">Nouveau mot de passe (8 caractères min.)</label><input id="pw-next" name="next" type="password" autocomplete="new-password" minlength="8" required></div>
+            </div>
+            <button class="btn btn-outline" type="submit">Mettre à jour</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>
