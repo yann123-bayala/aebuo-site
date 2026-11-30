@@ -30,6 +30,17 @@ async function initDb() {
     console.log('🗄️  Base prête.');
   }
 
+  // Remplace les valeurs d'exemple encore présentes par les vraies coordonnées
+  // (ne touche jamais une valeur déjà modifiée depuis l'admin)
+  const REAL = [
+    ['contact_email', 'aebuo@example.com', 'aebuo-uobsa@gmail.com'],
+    ['instagram_url', 'https://www.instagram.com/', 'https://www.instagram.com/aebuo_uobsa/'],
+    ['facebook_url', 'https://www.facebook.com/', '']
+  ];
+  for (const [key, placeholder, value] of REAL) {
+    await db.query('UPDATE settings SET setting_value = ? WHERE setting_key = ? AND setting_value = ?', [value, key, placeholder]);
+  }
+
   const email = (process.env.ADMIN_EMAIL || '').trim().toLowerCase();
   const password = process.env.ADMIN_PASSWORD || '';
   if (email && password) {

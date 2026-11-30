@@ -127,8 +127,11 @@ async function renderFooter() {
     const s = await getSettings();
     const mail = footer.querySelector('#footer-email');
     if (s.contact_email) { mail.textContent = s.contact_email; mail.href = 'mailto:' + s.contact_email; }
-    if (s.instagram_url) footer.querySelector('#footer-ig').href = s.instagram_url;
-    if (s.facebook_url) footer.querySelector('#footer-fb').href = s.facebook_url;
+    // Un réseau sans lien n'est pas affiché
+    [['#footer-ig', s.instagram_url], ['#footer-fb', s.facebook_url]].forEach(([sel, url]) => {
+      const a = footer.querySelector(sel);
+      if (url) a.href = url; else a.remove();
+    });
   } catch (e) { /* le pied de page reste utilisable sans réglages */ }
 }
 

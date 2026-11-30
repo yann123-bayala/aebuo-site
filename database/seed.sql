@@ -12,9 +12,9 @@ INSERT INTO settings (setting_key, setting_value) VALUES
 ('about_en', 'The Burkinabè Students'' Association of the University of Ottawa brings together students from Burkina Faso and anyone interested in its culture. We welcome newcomers, organize cultural and academic activities, and build a support network on campus.'),
 ('mission_fr', 'Accueillir, rassembler et faire rayonner la culture burkinabè à uOttawa.'),
 ('mission_en', 'Welcome, unite and share Burkinabè culture at uOttawa.'),
-('contact_email', 'aebuo@example.com'),
-('instagram_url', 'https://www.instagram.com/'),
-('facebook_url', 'https://www.facebook.com/');
+('contact_email', 'aebuo-uobsa@gmail.com'),
+('instagram_url', 'https://www.instagram.com/aebuo_uobsa/'),
+('facebook_url', '');
 
 -- Les numéros étudiants ne sont pas publiés ici : ils s'ajoutent depuis l'espace admin (onglet Bureau).
 INSERT INTO members (name, role_fr, role_en, student_number, photo, display_order) VALUES
