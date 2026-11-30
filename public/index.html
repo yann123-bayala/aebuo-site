@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Association des étudiants burkinabè de l'Université d'Ottawa — AEB uOttawa">
   <title>AEBUO uOttawa</title>
-  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body class="site" data-title-key="nav.home">
@@ -19,15 +20,16 @@
       <div class="container hero-grid">
         <div>
           <span class="kicker" data-i18n="home.kicker"></span>
-          <h1 data-i18n="home.title"></h1>
+          <h1 data-i18n-html="home.title"></h1>
           <p class="lead" data-i18n="home.lead"></p>
           <div class="hero-actions">
             <a class="btn" href="/adhesion" data-i18n="home.cta.join"></a>
             <a class="btn btn-outline" href="/evenements" data-i18n="home.cta.events"></a>
           </div>
+          <p class="motto" data-i18n="home.motto"></p>
         </div>
-        <div class="hero-art" role="img" aria-label="Drapeau du Burkina Faso stylisé">
-          <span class="big-star" aria-hidden="true">★</span>
+        <div class="hero-flag" role="img" aria-label="Drapeau du Burkina Faso">
+          <div class="flag-disc"><span aria-hidden="true">★</span></div>
         </div>
       </div>
     </section>
@@ -63,6 +65,28 @@
             <h3 data-i18n="home.pillar3.title"></h3>
             <p class="muted" data-i18n="home.pillar3.text"></p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section photo-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="home.photos.title"></h2>
+            <p class="muted" data-i18n="home.photos.lead"></p>
+          </div>
+          <a href="/galerie" data-i18n="home.photos.more"></a>
+        </div>
+        <div class="photo-grid">
+          <figure class="photo-card photo-wide">
+            <img src="/img/communaute.jpg" alt="Grand groupe de membres de l'AEBUO réunis avec le drapeau du Burkina Faso" loading="lazy">
+            <figcaption data-i18n="home.photos.cap1"></figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="/img/tenue-traditionnelle.jpg" alt="Membres de l'AEBUO en tenues traditionnelles" loading="lazy">
+            <figcaption data-i18n="home.photos.cap2"></figcaption>
+          </figure>
         </div>
       </div>
     </section>

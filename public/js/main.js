@@ -72,9 +72,9 @@ function renderHeader() {
   const here = location.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/';
   header.innerHTML = `
     <div class="container header-inner">
-      <a class="brand" href="/" aria-label="AEB uOttawa">
-        <span class="brand-mark" aria-hidden="true"><span class="star">★</span></span>
-        <span class="brand-text">AEB <strong>uOttawa</strong></span>
+      <a class="brand" href="/" aria-label="AEBUO — accueil">
+        <img class="brand-logo" src="/img/logo.png" alt="" width="48" height="48">
+        <span class="brand-text"><strong>AEBUO · uOttawa</strong><small data-i18n="brand.sub"></small></span>
       </a>
       <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">
         <span class="sr-only" data-i18n="nav.menu"></span>
@@ -84,7 +84,7 @@ function renderHeader() {
         <ul>
           ${NAV.map((n) => `<li><a href="${n.href}" ${here === n.href ? 'aria-current="page"' : ''} data-i18n="${n.key}"></a></li>`).join('')}
           <li><a class="btn btn-small" href="/adhesion" ${here === '/adhesion' ? 'aria-current="page"' : ''} data-i18n="nav.join"></a></li>
-          <li><button class="lang-btn" type="button" data-i18n="lang.switch"></button></li>
+          <li><button class="lang-btn" type="button" aria-label="Changer de langue / Switch language"><span data-lang="fr">FR</span><span data-lang="en">EN</span></button></li>
         </ul>
       </nav>
     </div>`;
@@ -107,7 +107,7 @@ async function renderFooter() {
     <div class="flag-band" aria-hidden="true"></div>
     <div class="container footer-inner">
       <div>
-        <p class="brand-text">AEB <strong>uOttawa</strong></p>
+        <p class="footer-brand"><img src="/img/logo.png" alt="Logo AEBUO" width="64" height="64"><strong>AEBUO · UOBSA</strong></p>
         <p class="muted" data-i18n="footer.rights"></p>
       </div>
       <div>

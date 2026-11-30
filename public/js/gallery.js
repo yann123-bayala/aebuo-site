@@ -1,10 +1,21 @@
 // Page Galerie : filtre par album + agrandissement (lightbox)
 let photos = null;
+
+// Photos intégrées au site (toujours présentes, même sans base de données)
+const STATIC_PHOTOS = [
+  { file: '/img/communaute.jpg', album: 'evenements', caption_fr: 'Soirée de l\'AEBUO, octobre 2025', caption_en: 'AEBUO evening, October 2025' },
+  { file: '/img/tenue-traditionnelle.jpg', album: 'culture', caption_fr: 'En tenue traditionnelle', caption_en: 'In traditional attire' }
+];
 let album = '';
 let lastFocus = null;
 
 function caption(p) {
+  if (p.caption_fr) return pick(p, 'caption');
   return p.caption || (p.event_id ? pick(p, 'event_title') : '');
+}
+
+function src(p) {
+  return p.file.startsWith('/') ? p.file : `/uploads/${p.file}`;
 }
 
 function renderGallery() {
@@ -19,9 +30,9 @@ function renderGallery() {
   }
   box.style.columns = '';
   box.innerHTML = list.map((p) => `
-    <button class="gallery-item" type="button" data-src="/uploads/${esc(p.file)}" data-caption="${esc(caption(p))}">
+    <button class="gallery-item" type="button" data-src="${esc(src(p))}" data-caption="${esc(caption(p))}">
       <figure style="margin:0">
-        <img src="/uploads/${esc(p.file)}" alt="${esc(caption(p) || t('album.' + p.album))}" loading="lazy">
+        <img src="${esc(src(p))}" alt="${esc(caption(p) || t('album.' + p.album))}" loading="lazy">
         ${caption(p) ? `<figcaption>${esc(caption(p))}</figcaption>` : ''}
       </figure>
     </button>`).join('');
@@ -62,9 +73,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   renderGallery();
   try {
-    photos = await api('/api/photos');
+    photos = STATIC_PHOTOS.concat(await api('/api/photos'));
   } catch (e) {
-    photos = 'error';
+    photos = STATIC_PHOTOS;
   }
   renderGallery();
 });
