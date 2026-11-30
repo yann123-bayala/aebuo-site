@@ -332,3 +332,65 @@ h3 { font-size: 1.25rem; font-weight: 600; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* =====================================================================
+   Thème « fond vert » des pages publiques
+   ===================================================================== */
+.site {
+  --bg: #0d4a30;
+  --bg-alt: #0a3c27;
+  --card: #135a3b;
+  --line-g: rgba(255, 255, 255, .14);
+  --text: #f6f1e6;
+  --text-soft: #c8dccd;
+  background: var(--bg);
+  color: var(--text);
+}
+.site a { color: var(--gold); }
+.site a:hover { color: var(--white); }
+.site .muted, .site .lead, .site .event-meta, .site .field .hint { color: var(--text-soft); }
+.site .kicker, .site .pillar-num, .site .event-month, .site .member p, .site .notfound .big { color: var(--gold); }
+
+.site #site-header { background: rgba(13, 74, 48, .94); border-bottom-color: var(--line-g); }
+.site .brand, .site .main-nav a:not(.btn) { color: var(--text); }
+.site .main-nav a:not(.btn):hover { color: var(--gold); }
+.site .main-nav a[aria-current="page"]:not(.btn) { border-bottom-color: var(--gold); }
+.site .lang-btn { color: var(--text); border-color: var(--line-g); }
+.site .lang-btn:hover { border-color: var(--gold); }
+.site .menu-toggle .bars, .site .menu-toggle .bars::before, .site .menu-toggle .bars::after { background: var(--text); }
+@media (max-width: 860px) { .site .main-nav { background: var(--bg); border-bottom-color: var(--line-g); } }
+
+.site .btn-outline { color: var(--text); border-color: var(--text); background: transparent; }
+.site .btn-outline:hover { background: var(--text); color: var(--bg); border-color: var(--text); }
+.site .btn:not(.btn-outline):hover { color: var(--white); }
+
+.site .section-alt { background: var(--bg-alt); }
+.site .page-head { border-bottom-color: var(--line-g); }
+.site .mission-quote { color: var(--text); }
+
+.site .pillar, .site .event-card, .site .form-card, .site .tab, .site .gallery-item {
+  background: var(--card); border-color: var(--line-g); color: var(--text);
+}
+.site .event-card:hover { box-shadow: 0 10px 30px rgba(0, 0, 0, .25); }
+.site .event-date { background: var(--bg-alt); border-color: var(--line-g); }
+.site .tab[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+.site .empty { border-color: var(--line-g); color: var(--text-soft); }
+
+.site .member-photo { background: var(--card); border-color: var(--bg-alt); }
+.site .member-initials { color: var(--gold); }
+
+.site .field input, .site .field textarea, .site .field select {
+  background: var(--bg-alt); border-color: var(--line-g); color: var(--text);
+}
+.site .field input:focus, .site .field textarea:focus { border-color: var(--gold); background: var(--bg-alt); }
+.site .field.invalid input, .site .field.invalid textarea { border-color: #ff8a8a; }
+.site .field .field-error { color: #ffb3b3; }
+
+.site .join-band { background: var(--red); }
+.site #site-footer { margin-top: 0; }
+.site .flag-band { opacity: .95; }
+.site .btn { color: var(--white); }
+.site .btn-outline { color: var(--text); }
+.site .join-band .btn { color: var(--ink); }
+.site .join-band .btn:hover { color: var(--ink); }
+.site .btn-outline:hover { color: var(--bg); }
