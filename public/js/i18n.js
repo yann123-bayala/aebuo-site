@@ -14,9 +14,16 @@ const DICT = {
     'nav.menu': 'Menu',
     'lang.switch': 'English',
 
-    'home.kicker': 'Association des étudiants burkinabè · uOttawa',
-    'home.title': 'Le pays des hommes intègres, sur le campus.',
-    'home.lead': 'Nous accueillons les étudiants burkinabè, nous partageons notre culture et nous créons un réseau d\'entraide à l\'Université d\'Ottawa.',
+    'home.kicker': 'Université d\'Ottawa · Ottawa, Ontario',
+    'home.title': 'Le Faso, <span class="hl">chez nous</span> à Ottawa.',
+    'home.lead': 'L\'Association des étudiants burkinabè de l\'Université d\'Ottawa rassemble, accueille et accompagne la communauté burkinabè et tous ceux qui l\'aiment.',
+    'home.motto': 'Burkina Faso : « le pays des hommes intègres ».',
+    'home.photos.title': 'Notre communauté',
+    'home.photos.lead': 'Des soirées, des rencontres et beaucoup de fierté.',
+    'home.photos.cap1': 'Soirée de l\'AEBUO, octobre 2025',
+    'home.photos.cap2': 'En tenue traditionnelle',
+    'home.photos.more': 'Voir la galerie →',
+    'brand.sub': 'Étudiants burkinabè',
     'home.cta.join': 'Devenir membre',
     'home.cta.events': 'Voir les événements',
     'home.about': 'Qui sommes-nous ?',
@@ -94,9 +101,16 @@ const DICT = {
     'nav.menu': 'Menu',
     'lang.switch': 'Français',
 
-    'home.kicker': 'Burkinabè Students\' Association · uOttawa',
-    'home.title': 'The land of upright people, on campus.',
-    'home.lead': 'We welcome Burkinabè students, share our culture and build a support network at the University of Ottawa.',
+    'home.kicker': 'University of Ottawa · Ottawa, Ontario',
+    'home.title': 'Faso, <span class="hl">at home</span> in Ottawa.',
+    'home.lead': 'The Burkinabè Students\' Association of the University of Ottawa brings together, welcomes and supports the Burkinabè community and everyone who loves it.',
+    'home.motto': 'Burkina Faso: “the land of upright people”.',
+    'home.photos.title': 'Our community',
+    'home.photos.lead': 'Parties, gatherings and a lot of pride.',
+    'home.photos.cap1': 'AEBUO evening, October 2025',
+    'home.photos.cap2': 'In traditional attire',
+    'home.photos.more': 'See the gallery →',
+    'brand.sub': 'Burkinabè students',
     'home.cta.join': 'Become a member',
     'home.cta.events': 'See events',
     'home.about': 'Who are we?',
@@ -195,6 +209,10 @@ function applyTranslations(root = document) {
   document.documentElement.lang = getLang();
   root.querySelectorAll('[data-i18n]').forEach((el) => {
     el.textContent = t(el.dataset.i18n);
+  });
+  // Textes avec un peu de mise en forme (viennent du dictionnaire, jamais de l'utilisateur)
+  root.querySelectorAll('[data-i18n-html]').forEach((el) => {
+    el.innerHTML = t(el.dataset.i18nHtml);
   });
   root.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
     el.placeholder = t(el.dataset.i18nPlaceholder);
