@@ -6,6 +6,8 @@
   "scripts": {
     "start": "node server/server.js",
     "dev": "node --watch server/server.js",
+    "dev:client": "npm run dev --prefix client",
+    "build": "npm install --prefix client && npm run build --prefix client",
     "create-admin": "node scripts/create-admin.js"
   },
   "keywords": [
@@ -18,7 +20,7 @@
   "author": "Yann Bayala",
   "license": "MIT",
   "engines": {
-    "node": ">=18"
+    "node": ">=20.19"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

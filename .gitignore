@@ -9,3 +9,4 @@ public/uploads/*
 
 # Données privées (numéros étudiants, etc.)
 database/private/
+client/dist/
