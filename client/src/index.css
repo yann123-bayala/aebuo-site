@@ -425,7 +425,7 @@ h3 { font-size: 1.25rem; font-weight: 600; }
 .site .main-nav .btn:hover { background: #fff; border-color: #fff; color: var(--head); }
 .lang-btn { display: inline-flex; padding: 0; overflow: hidden; }
 .lang-btn span { padding: .35rem .7rem; font-weight: 700; }
-html[lang="fr"] .lang-btn [data-lang="fr"], html[lang="en"] .lang-btn [data-lang="en"] { background: var(--yellow); color: var(--head); }
+.lang-btn span.active { background: var(--yellow); color: var(--head); }
 @media (max-width: 860px) { .site .main-nav { background: var(--head); top: 84px; } }
 
 /* Héros */
