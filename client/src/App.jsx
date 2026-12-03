@@ -2,6 +2,11 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { LangProvider } from './i18n/LangContext.jsx';
 import Layout from './components/Layout.jsx';
+import Home from './pages/Home.jsx';
+import Events from './pages/Events.jsx';
+import Team from './pages/Team.jsx';
+import Gallery from './pages/Gallery.jsx';
+import NotFound from './pages/NotFound.jsx';
 
 function Placeholder({ name }) {
   return (
@@ -17,11 +22,12 @@ export default function App() {
       <BrowserRouter>
         <Routes>
           <Route element={<Layout />}>
-            <Route path="/" element={<Placeholder name="Accueil" />} />
-            <Route path="/evenements" element={<Placeholder name="Événements" />} />
-            <Route path="/bureau" element={<Placeholder name="Le bureau" />} />
-            <Route path="/galerie" element={<Placeholder name="Galerie" />} />
+            <Route path="/" element={<Home />} />
+            <Route path="/evenements" element={<Events />} />
+            <Route path="/bureau" element={<Team />} />
+            <Route path="/galerie" element={<Gallery />} />
             <Route path="/adhesion" element={<Placeholder name="Adhérer" />} />
+            <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
       </BrowserRouter>
