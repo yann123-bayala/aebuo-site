@@ -6,15 +6,8 @@ import Home from './pages/Home.jsx';
 import Events from './pages/Events.jsx';
 import Team from './pages/Team.jsx';
 import Gallery from './pages/Gallery.jsx';
+import Join from './pages/Join.jsx';
 import NotFound from './pages/NotFound.jsx';
-
-function Placeholder({ name }) {
-  return (
-    <div className="container page-head">
-      <h1>{name}</h1>
-    </div>
-  );
-}
 
 export default function App() {
   return (
@@ -26,7 +19,7 @@ export default function App() {
             <Route path="/evenements" element={<Events />} />
             <Route path="/bureau" element={<Team />} />
             <Route path="/galerie" element={<Gallery />} />
-            <Route path="/adhesion" element={<Placeholder name="Adhérer" />} />
+            <Route path="/adhesion" element={<Join />} />
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
