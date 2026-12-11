@@ -511,3 +511,19 @@ h3 { font-size: 1.25rem; font-weight: 600; }
 .why-join li::before { content: '✓'; position: absolute; left: 0; font-weight: 800; color: var(--yellow, #ecc94b); }
 .why-join .why-note { margin: 0; font-size: .95rem; opacity: .85; }
 .why-page { max-width: 720px; margin: 0 0 2rem; }
+
+/* Accueil : photo de la communauté derrière le titre au lieu du vert uni
+   (retour du testeur 1). Un dégradé vert garde le texte bien lisible. */
+.site .hero {
+  background:
+    linear-gradient(100deg, rgba(29, 58, 42, .94) 0%, rgba(47, 107, 71, .86) 45%, rgba(79, 154, 107, .55) 100%),
+    url('/img/communaute.jpg') center 30% / cover no-repeat;
+}
+.site .hero h1, .site .hero .lead { text-shadow: 0 2px 12px rgba(0, 0, 0, .25); }
+@media (max-width: 900px) {
+  .site .hero {
+    background:
+      linear-gradient(180deg, rgba(29, 58, 42, .92) 0%, rgba(47, 107, 71, .88) 100%),
+      url('/img/communaute.jpg') center / cover no-repeat;
+  }
+}
