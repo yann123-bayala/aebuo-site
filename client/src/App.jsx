@@ -4,6 +4,7 @@ import { LangProvider } from './i18n/LangContext.jsx';
 import Layout from './components/Layout.jsx';
 import Home from './pages/Home.jsx';
 import Events from './pages/Events.jsx';
+import EventDetail from './pages/EventDetail.jsx';
 import Team from './pages/Team.jsx';
 import Gallery from './pages/Gallery.jsx';
 import Join from './pages/Join.jsx';
@@ -17,6 +18,7 @@ export default function App() {
           <Route element={<Layout />}>
             <Route path="/" element={<Home />} />
             <Route path="/evenements" element={<Events />} />
+            <Route path="/evenements/:id" element={<EventDetail />} />
             <Route path="/bureau" element={<Team />} />
             <Route path="/galerie" element={<Gallery />} />
             <Route path="/adhesion" element={<Join />} />

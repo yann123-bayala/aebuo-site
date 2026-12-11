@@ -15,10 +15,18 @@ router.get('/', async (req, res, next) => {
     let sql = `SELECT p.id, p.file, p.album, p.caption, p.event_id, p.created_at,
                  e.title_fr AS event_title_fr, e.title_en AS event_title_en
                FROM photos p LEFT JOIN events e ON e.id = p.event_id`;
+    // Filtres facultatifs : ?album=culture et/ou ?event_id=3
+    const where = [];
     if (ALBUMS.includes(req.query.album)) {
-      sql += ' WHERE p.album = ?';
+      where.push('p.album = ?');
       params.push(req.query.album);
     }
+    const eventId = toId(req.query.event_id);
+    if (eventId) {
+      where.push('p.event_id = ?');
+      params.push(eventId);
+    }
+    if (where.length) sql += ' WHERE ' + where.join(' AND ');
     sql += ' ORDER BY p.created_at DESC';
     const [rows] = await db.query(sql, params);
     res.json(rows);
