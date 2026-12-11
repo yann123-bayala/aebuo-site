@@ -5,6 +5,7 @@ import { useApi } from '../hooks/useApi.js';
 import { useSettings } from '../hooks/useSettings.js';
 import { usePageTitle } from '../hooks/usePageTitle.js';
 import EventCard from '../components/EventCard.jsx';
+import WhyJoin from '../components/WhyJoin.jsx';
 import { Empty, ErrorMessage, Loading } from '../components/Status.jsx';
 
 const PILLARS = [1, 2, 3];
@@ -112,6 +113,7 @@ export default function Home() {
             </div>
             <Link className="btn" to="/adhesion">{t('home.cta.join')}</Link>
           </div>
+          <WhyJoin className="why-home" />
         </div>
       </section>
     </>

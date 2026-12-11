@@ -9,6 +9,7 @@ const router = express.Router();
 // Seules ces clés peuvent être lues/modifiées
 const KEYS = [
   'about_fr', 'about_en', 'mission_fr', 'mission_en',
+  'why_join_fr', 'why_join_en',
   'contact_email', 'instagram_url', 'facebook_url'
 ];
 

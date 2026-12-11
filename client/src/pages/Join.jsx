@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useLang } from '../i18n/LangContext.jsx';
 import { usePageTitle } from '../hooks/usePageTitle.js';
 import { api } from '../api.js';
+import WhyJoin from '../components/WhyJoin.jsx';
 
 const EMPTY_FORM = {
   first_name: '',
@@ -96,6 +97,8 @@ export default function Join() {
         <h1>{t('join.title')}</h1>
         <p className="lead">{t('join.lead')}</p>
       </div>
+
+      <WhyJoin className="why-page" />
 
       <div className="form-card">
         {status === 'success' ? (
