@@ -1,10 +1,6 @@
-// =====================================================================
-// Traductions FR / EN
-// - Les éléments avec data-i18n="cle" reçoivent le texte traduit.
-// - data-i18n-placeholder="cle" traduit le placeholder d'un champ.
-// - La langue choisie est gardée dans localStorage.
-// =====================================================================
-const DICT = {
+// Textes du site en français et en anglais.
+// Chaque clé (ex. 'nav.home') a une traduction par langue.
+export const DICT = {
   fr: {
     'nav.home': 'Accueil',
     'nav.events': 'Événements',
@@ -15,7 +11,9 @@ const DICT = {
     'lang.switch': 'English',
 
     'home.kicker': 'Université d\'Ottawa · Ottawa, Ontario',
-    'home.title': 'Le Faso, <span class="hl">chez nous</span> à Ottawa.',
+    'home.title.before': 'Le Faso, ',
+    'home.title.hl': 'chez nous',
+    'home.title.after': ' à Ottawa.',
     'home.lead': 'L\'Association des étudiants burkinabè de l\'Université d\'Ottawa rassemble, accueille et accompagne la communauté burkinabè et tous ceux qui l\'aiment.',
     'home.motto': 'Burkina Faso : « le pays des hommes intègres ».',
     'home.photos.title': 'Notre communauté',
@@ -45,6 +43,20 @@ const DICT = {
     'events.past': 'Passés',
     'events.all': 'Toutes',
     'events.none': 'Aucun événement pour le moment.',
+    'why.title': 'Pourquoi nous rejoindre ?',
+    'why.note': 'L’adhésion est ouverte à tous les étudiants de uOttawa. Le bureau étudie chaque demande et vous répond par courriel.',
+    'events.more': 'En savoir plus',
+    'events.photo': 'photo',
+    'events.photos': 'photos',
+    'event.back': 'Tous les événements',
+    'event.notFound': 'Événement introuvable',
+    'event.past': 'Événement passé',
+    'event.about': 'Déroulement et objectif',
+    'event.noDescription': 'Le bureau ajoutera bientôt le récit de cet événement.',
+    'event.photos': 'Photos de l’événement',
+    'event.noPhotos': 'Les photos de cet événement arriveront bientôt.',
+    'event.comeTitle': 'On vous y attend !',
+    'event.comeText': 'L’événement est ouvert à tous. Devenez membre pour ne rien manquer.',
     'cat.culturel': 'Culturel',
     'cat.academique': 'Académique',
     'cat.social': 'Social',
@@ -102,7 +114,9 @@ const DICT = {
     'lang.switch': 'Français',
 
     'home.kicker': 'University of Ottawa · Ottawa, Ontario',
-    'home.title': 'Faso, <span class="hl">at home</span> in Ottawa.',
+    'home.title.before': 'Faso, ',
+    'home.title.hl': 'at home',
+    'home.title.after': ' in Ottawa.',
     'home.lead': 'The Burkinabè Students\' Association of the University of Ottawa brings together, welcomes and supports the Burkinabè community and everyone who loves it.',
     'home.motto': 'Burkina Faso: “the land of upright people”.',
     'home.photos.title': 'Our community',
@@ -132,6 +146,20 @@ const DICT = {
     'events.past': 'Past',
     'events.all': 'All',
     'events.none': 'No events at the moment.',
+    'why.title': 'Why join us?',
+    'why.note': 'Membership is open to all uOttawa students. The executive team reviews each request and replies by email.',
+    'events.more': 'Learn more',
+    'events.photo': 'photo',
+    'events.photos': 'photos',
+    'event.back': 'All events',
+    'event.notFound': 'Event not found',
+    'event.past': 'Past event',
+    'event.about': 'What happened and why',
+    'event.noDescription': 'The executive team will soon add the story of this event.',
+    'event.photos': 'Event photos',
+    'event.noPhotos': 'Photos of this event are coming soon.',
+    'event.comeTitle': 'See you there!',
+    'event.comeText': 'The event is open to everyone. Become a member so you don’t miss anything.',
     'cat.culturel': 'Cultural',
     'cat.academique': 'Academic',
     'cat.social': 'Social',
@@ -179,44 +207,3 @@ const DICT = {
     'notfound.back': 'Back to home'
   }
 };
-
-function getLang() {
-  try {
-    const saved = localStorage.getItem('lang');
-    if (saved === 'fr' || saved === 'en') return saved;
-  } catch (e) { /* stockage indisponible */ }
-  return 'fr';
-}
-
-function setLang(lang) {
-  try { localStorage.setItem('lang', lang); } catch (e) { /* ignore */ }
-  applyTranslations();
-  document.dispatchEvent(new CustomEvent('langchange', { detail: lang }));
-}
-
-function t(key) {
-  const lang = getLang();
-  return (DICT[lang] && DICT[lang][key]) || DICT.fr[key] || key;
-}
-
-// Choisit le champ _fr ou _en d'un objet venant de l'API
-function pick(obj, field) {
-  const lang = getLang();
-  return obj[`${field}_${lang}`] || obj[`${field}_fr`] || '';
-}
-
-function applyTranslations(root = document) {
-  document.documentElement.lang = getLang();
-  root.querySelectorAll('[data-i18n]').forEach((el) => {
-    el.textContent = t(el.dataset.i18n);
-  });
-  // Textes avec un peu de mise en forme (viennent du dictionnaire, jamais de l'utilisateur)
-  root.querySelectorAll('[data-i18n-html]').forEach((el) => {
-    el.innerHTML = t(el.dataset.i18nHtml);
-  });
-  root.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
-    el.placeholder = t(el.dataset.i18nPlaceholder);
-  });
-  const titleKey = document.body && document.body.dataset.titleKey;
-  if (titleKey) document.title = `${t(titleKey)} · AEB uOttawa`;
-}

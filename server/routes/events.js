@@ -8,7 +8,9 @@ const router = express.Router();
 const CATEGORIES = ['culturel', 'academique', 'social', 'sportif'];
 
 const PUBLIC_COLUMNS = `id, title_fr, title_en, description_fr, description_en,
-  location, event_date, event_time, category`;
+  location, event_date, event_time, category,
+  (SELECT p.file FROM photos p WHERE p.event_id = events.id ORDER BY p.created_at ASC LIMIT 1) AS cover_photo,
+  (SELECT COUNT(*) FROM photos p WHERE p.event_id = events.id) AS photo_count`;
 
 // GET /api/events?when=upcoming|past  (public)
 router.get('/', async (req, res, next) => {

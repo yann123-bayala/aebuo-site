@@ -20,40 +20,42 @@ Le site présente l'association et ses activités. Le bureau exécutif gère le 
 
 | Partie | Technologie | Rôle |
 |---|---|---|
-| Frontend | HTML, CSS, JavaScript | Les pages que l'utilisateur voit (`public/`) |
+| Frontend | **React** (Vite, React Router) | Les pages que l'utilisateur voit (`client/`) |
+| Espace admin | HTML, CSS, JavaScript | Gestion du contenu par le bureau (`public/admin/`) |
 | API | Routes `/api/...` en JSON | Lien entre le frontend et le backend |
-| Backend | Node.js + Express | Vérifie les données et gère les connexions (`server/`) |
+| Backend | Node.js + Express | Vérifie les données, sert l'app React (`server/`) |
 | Base de données | MySQL | Garde toutes les informations (`database/`) |
 
 ```
 aebuo-site/
-├── database/
-│   ├── schema.sql          # 6 tables : users, members, events, photos, applications, settings
-│   └── seed.sql            # données d'exemple
-├── server/
-│   ├── server.js           # point d'entrée Express
-│   ├── db.js               # connexion MySQL
-│   ├── upload.js           # téléversement d'images (multer)
-│   ├── validate.js         # fonctions de validation
-│   ├── middleware/auth.js  # protection des routes admin (JWT en cookie httpOnly)
-│   └── routes/             # auth, events, members, photos, applications, settings
-├── scripts/
-│   └── create-admin.js     # crée un compte du bureau
-├── public/
-│   ├── index.html          # Accueil
-│   ├── evenements.html     # Événements
-│   ├── bureau.html         # Le bureau
-│   ├── galerie.html        # Galerie
-│   ├── adhesion.html       # Formulaire d'adhésion
-│   ├── 404.html
-│   ├── admin/              # login.html + index.html (tableau de bord)
-│   ├── css/                # style.css, admin.css
-│   ├── js/                 # i18n.js (traductions), main.js, une page = un script, admin.js
-│   ├── img/                # favicon
-│   └── uploads/            # photos téléversées (ignorées par Git)
-├── .env.example
+├── client/                    # Frontend React
+│   ├── index.html
+│   ├── vite.config.js         # proxy /api → Express en développement
+│   ├── public/img/            # logo et photos
+│   └── src/
+│       ├── main.jsx           # point d'entrée
+│       ├── App.jsx            # routes (React Router)
+│       ├── api.js             # fetch + gestion des erreurs
+│       ├── index.css
+│       ├── i18n/              # LangContext (useState + Context) et traductions FR/EN
+│       ├── hooks/             # useApi (useEffect), useSettings, usePageTitle
+│       ├── components/        # Layout, Header, Footer, EventCard, MemberCard, FilterTabs, Status
+│       └── pages/             # Home, Events, Team, Gallery, Join, NotFound
+├── server/                    # Backend Express (routes, auth, upload, init de la base)
+├── database/                  # schema.sql (6 tables) et seed.sql
+├── public/                    # espace admin, uploads
 └── package.json
 ```
+
+### Notions React utilisées
+
+- **Composants et props** : `EventCard` et `MemberCard` reçoivent les données en props et sont réutilisés.
+- **useState** : onglets et filtres des événements, menu mobile, formulaire d'adhésion, photo agrandie.
+- **useEffect** : chargement des données (`useApi`), sauvegarde de la langue, touche Échap de la galerie.
+- **Context** : `LangContext` partage la langue (FR/EN) avec toutes les pages sans passer de props.
+- **Hooks personnalisés** : `useApi(url)` renvoie `{ data, loading, error }` et recharge quand l'URL change.
+- **Formulaire contrôlé** : chaque champ de `Join` est lié à l'état ; validation puis `try/catch` sur l'envoi.
+- **React Router** : navigation entre pages sans rechargement, page 404.
 
 ## Installation
 
@@ -74,9 +76,13 @@ cp .env.example .env
 # 4. Créer un compte pour le bureau
 npm run create-admin -- courriel@exemple.com UnMotDePasseSolide
 
-# 5. Lancer le site
+# 5. Construire le frontend React puis lancer le site
+npm run build
 npm start
 ```
+
+Pour développer le frontend avec rechargement automatique, lancez l'API (`npm start`)
+et, dans un second terminal, `npm run dev:client`, puis ouvrez http://localhost:5173.
 
 Ouvrir ensuite <http://localhost:3000>. L'espace admin se trouve sur <http://localhost:3000/admin/login>.
 

@@ -45,11 +45,25 @@ app.get('/api/health', (req, res) => res.json({ ok: true }));
 
 app.use('/api', (req, res) => res.status(404).json({ error: 'Route API introuvable' }));
 
-// ---------- Frontend ----------
+// ---------- Fichiers servis tels quels ----------
+// public/ : espace admin (HTML), photos téléversées, images
 app.use(express.static(path.join(__dirname, '..', 'public'), { extensions: ['html'] }));
 
+// ---------- Frontend React ----------
+// client/dist est créé par « npm run build » (Vite)
+const CLIENT_DIST = path.join(__dirname, '..', 'client', 'dist');
+app.use(express.static(CLIENT_DIST));
+
+// Toutes les autres pages (/evenements, /bureau…) renvoient l'app React,
+// et React Router affiche la bonne page.
+app.get(/^\/(?!api\/|admin\/|uploads\/).*/, (req, res, next) => {
+  res.sendFile(path.join(CLIENT_DIST, 'index.html'), (err) => {
+    if (err) next();
+  });
+});
+
 app.use((req, res) => {
-  res.status(404).sendFile(path.join(__dirname, '..', 'public', '404.html'));
+  res.status(404).type('text').send('Page introuvable');
 });
 
 // ---------- Gestion des erreurs ----------

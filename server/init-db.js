@@ -41,6 +41,25 @@ async function initDb() {
     await db.query('UPDATE settings SET setting_value = ? WHERE setting_key = ? AND setting_value = ?', [value, key, placeholder]);
   }
 
+  // Texte « Pourquoi nous rejoindre ? » (ajouté après les tests utilisateurs).
+  // INSERT IGNORE : n'écrase jamais un texte déjà modifié depuis l'admin.
+  // Une raison par ligne ; le bureau peut le compléter dans Réglages.
+  const WHY_JOIN = [
+    ['why_join_fr',
+      "Rencontrer d'autres étudiants burkinabè et amis du Burkina Faso à uOttawa.\n" +
+      'Être informé de nos événements culturels, académiques, sociaux et sportifs.\n' +
+      'Recevoir un accueil et des conseils pratiques à votre arrivée à Ottawa.\n' +
+      'Faire rayonner la culture burkinabè sur le campus.'],
+    ['why_join_en',
+      'Meet other Burkinabè students and friends of Burkina Faso at uOttawa.\n' +
+      'Stay informed about our cultural, academic, social and sports events.\n' +
+      'Get a warm welcome and practical tips when you arrive in Ottawa.\n' +
+      'Help Burkinabè culture shine on campus.']
+  ];
+  for (const [key, value] of WHY_JOIN) {
+    await db.query('INSERT IGNORE INTO settings (setting_key, setting_value) VALUES (?, ?)', [key, value]);
+  }
+
   const email = (process.env.ADMIN_EMAIL || '').trim().toLowerCase();
   const password = process.env.ADMIN_PASSWORD || '';
   if (email && password) {
